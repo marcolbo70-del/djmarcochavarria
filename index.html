@@ -64,6 +64,9 @@ h2{font-family:var(--display);font-weight:500;font-size:clamp(1.5rem,4.5vw,2.3re
 .srv h3{font-family:var(--display);font-weight:500;font-size:1.15rem;margin:0 0 .6rem;color:var(--cyan)}
 .srv p{margin:0;color:var(--muted)}
 @media(min-width:700px){.services{grid-template-columns:1fr 1fr}.srv{padding:2.25rem}}
+.srv ul{margin:0 0 1.25rem;padding-left:1.15rem;color:var(--muted)}
+.srv li{margin:.35rem 0}
+@media(min-width:700px){.services.pkgs{grid-template-columns:repeat(3,1fr)}}
 
 .events{display:flex;flex-wrap:wrap;gap:.6rem;padding:0;margin:0;list-style:none}
 .events li{border:2px solid var(--line);border-radius:999px;padding:.5rem 1.1rem;font-weight:600}
@@ -116,6 +119,7 @@ footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem;text-align:center}
     <a class="logo" href="#inicio" aria-label="Dj Marco Chavarria, inicio"><img src="Logo.png" alt="Logo de Dj Marco Chavarria"></a>
     <nav aria-label="Principal">
       <a href="#servicios">Servicios</a>
+      <a href="#paquetes">Paquetes</a>
       <a href="#galeria">Fotos</a>
       <a href="#videos">Videos</a>
       <a href="#eventos">Eventos</a>
@@ -146,6 +150,16 @@ footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem;text-align:center}
     </section>
 
 
+    
+    <section id="paquetes">
+      <h2>Paquetes para tu evento</h2>
+      <p class="lead">Elige el que va con tu fiesta. Todos incluyen DJ y hasta 5 horas de música. ¿No sabes cuál te conviene? Escríbenos y te orientamos.</p>
+      <div class="services pkgs">
+        <article class="srv"><h3>Paquete Chico</h3><ul><li>DJ</li><li>Sonido para hasta 100 personas</li><li>Mesa de DJ</li><li>Con luces</li><li>Hasta 5 horas de música</li></ul><a class="btn" href="https://wa.me/12298732883?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20chico%20para%20mi%20evento.%0AFecha%3A%20%0ALugar%3A%20%0AInvitados%3A%20" target="_blank" rel="noopener">Cotizar este paquete</a></article>
+        <article class="srv"><h3>Paquete Mediano</h3><ul><li>DJ</li><li>Sonido para hasta 200 personas</li><li>Iluminación</li><li>Cámara de humo</li><li>Pantallas LED</li><li>Hasta 5 horas de música</li></ul><a class="btn" href="https://wa.me/12298732883?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20mediano%20para%20mi%20evento.%0AFecha%3A%20%0ALugar%3A%20%0AInvitados%3A%20" target="_blank" rel="noopener">Cotizar este paquete</a></article>
+        <article class="srv"><h3>Paquete Grande</h3><ul><li>DJ</li><li>Sonido para 300 personas o más</li><li>Iluminación</li><li>Humo</li><li>Pantallas LED</li><li>Servicio de hasta 5 horas</li></ul><a class="btn" href="https://wa.me/12298732883?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20grande%20para%20mi%20evento.%0AFecha%3A%20%0ALugar%3A%20%0AInvitados%3A%20" target="_blank" rel="noopener">Cotizar este paquete</a></article>
+      </div>
+    </section>
     <section id="galeria">
       <h2>Así se ve y se escucha</h2>
       <p class="lead">Fotos de nuestro equipo y de eventos reales.</p>
