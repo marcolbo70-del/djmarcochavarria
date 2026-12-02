@@ -15,6 +15,10 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Dj Marco Chavarria","description":"DJ, audio profesional, iluminación y pantallas LED para bodas, quinceañeras, cumpleaños y eventos sociales.","telephone":"+1-229-873-2883","email":"marconava70@msn.com","address":{"@type":"PostalAddress","addressLocality":"Moultrie","addressRegion":"GA","addressCountry":"US"},"areaServed":["Moultrie","Albany","Valdosta","Tifton","Thomasville","Camilla"],"sameAs":["https://www.facebook.com/61596687053525"]}
 </script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuánto cuesta contratar a DJ Marco?","acceptedAnswer":{"@type":"Answer","text":"No hay precios fijos publicados: cada cotización depende de la fecha, el lugar, los invitados, las horas y los servicios."}},{"@type":"Question","name":"¿Qué incluye cada paquete?","acceptedAnswer":{"@type":"Answer","text":"El Paquete Chico incluye DJ, sonido hasta 100 personas, mesa de DJ, con luces y hasta 5 horas de música. El Mediano suma iluminación, cámara de humo y pantallas LED para hasta 200 personas. El Grande es para 300 personas o más, con iluminación, humo, pantallas LED y hasta 5 horas de servicio."}},{"@type":"Question","name":"¿En qué ciudades trabajan?","acceptedAnswer":{"@type":"Answer","text":"Estamos en Moultrie, GA, y atendemos Albany, Valdosta, Tifton, Thomasville, Camilla y todo el sur de Georgia."}},{"@type":"Question","name":"¿Qué música tocan?","acceptedAnswer":{"@type":"Answer","text":"De la urban al regional: cumbia, banda, corridos y más. La música se adapta a tu público y a tu estilo."}}]}
+</script>
 <title>Dj Marco Chavarria · DJ en Moultrie, GA | Bodas, quinceañeras y eventos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
@@ -64,6 +68,21 @@ h2{font-family:var(--display);font-weight:500;font-size:clamp(1.5rem,4.5vw,2.3re
 .srv h3{font-family:var(--display);font-weight:500;font-size:1.15rem;margin:0 0 .6rem;color:var(--cyan)}
 .srv p{margin:0;color:var(--muted)}
 @media(min-width:700px){.services{grid-template-columns:1fr 1fr}.srv{padding:2.25rem}}
+.fgrid{display:grid;gap:1rem;margin-bottom:1rem}
+@media(min-width:700px){.fgrid{grid-template-columns:1fr 1fr}}
+#cotizar label{display:block;font-weight:600;margin-bottom:1rem}
+#cotizar input,#cotizar select,#cotizar textarea{width:100%;margin-top:.4rem;padding:.85rem 1rem;border:2px solid var(--line);border-radius:.75rem;background:var(--bg2);color:var(--text);font-family:var(--body);font-size:1rem}
+#cotizar input:focus,#cotizar select:focus,#cotizar textarea:focus{outline:none;border-color:var(--cyan)}
+#cotizar textarea{resize:vertical}
+#cotizar .consent{font-weight:400;color:var(--muted)}
+#cotizar .consent input{width:auto;margin:0 .5rem 0 0}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.form-msg{color:var(--cyan);font-weight:600;min-height:1.5rem}
+.form-alt{color:var(--muted);margin-top:1rem}
+.faq details{background:var(--bg2);border:1px solid var(--line);border-radius:1rem;padding:1.1rem 1.25rem;margin-bottom:.75rem}
+.faq summary{cursor:pointer;font-weight:600;font-size:1.05rem}
+.faq summary:hover{color:var(--cyan)}
+.faq p{color:var(--muted);margin:.6rem 0 0}
 .srv ul{margin:0 0 1.25rem;padding-left:1.15rem;color:var(--muted)}
 .srv li{margin:.35rem 0}
 @media(min-width:700px){.services.pkgs{grid-template-columns:repeat(3,1fr)}}
@@ -120,6 +139,8 @@ footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem;text-align:center}
     <nav aria-label="Principal">
       <a href="#servicios">Servicios</a>
       <a href="#paquetes">Paquetes</a>
+      <a href="#cotizar">Cotizar</a>
+      <a href="#preguntas">Preguntas</a>
       <a href="#galeria">Fotos</a>
       <a href="#videos">Videos</a>
       <a href="#eventos">Eventos</a>
@@ -204,6 +225,103 @@ footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem;text-align:center}
       <ul class="events">
         <li>Bodas</li><li>Quinceañeras</li><li>Cumpleaños</li><li>Cualquier evento social</li>
       </ul>
+
+    <section id="cotizar">
+      <h2>Pide tu cotización</h2>
+      <p class="lead">Llena el formulario y DJ Marco te contacta con tu cotización. Sin compromiso.</p>
+      <form id="form-cotizar">
+        <div class="fgrid">
+          <label>Nombre*
+            <input type="text" name="nombre" required autocomplete="name" placeholder="Tu nombre">
+          </label>
+          <label>Teléfono*
+            <input type="tel" name="telefono" required autocomplete="tel" placeholder="229 000 0000">
+          </label>
+          <label>Fecha del evento*
+            <input type="date" name="fecha" required>
+          </label>
+          <label>Ciudad*
+            <select name="ciudad" required>
+              <option value="" selected>Elige una ciudad</option>
+              <option>Moultrie</option>
+              <option>Albany</option>
+              <option>Valdosta</option>
+              <option>Tifton</option>
+              <option>Thomasville</option>
+              <option>Camilla</option>
+              <option>Otra</option>
+            </select>
+          </label>
+          <label>Tipo de evento*
+            <select name="evento" required>
+              <option value="" selected>Elige el tipo de evento</option>
+              <option>Boda</option>
+              <option>Quinceañera</option>
+              <option>Cumpleaños</option>
+              <option>Graduación</option>
+              <option>Evento social</option>
+              <option>Otro</option>
+            </select>
+          </label>
+          <label>Invitados
+            <input type="number" name="invitados" min="1" inputmode="numeric" placeholder="Ej. 150">
+          </label>
+          <label>Horas de música
+            <select name="horas">
+              <option value="" selected>¿Cuántas horas?</option>
+              <option value="4">4 horas</option>
+              <option value="5">5 horas</option>
+              <option value="6">6 horas</option>
+            </select>
+          </label>
+          <label>Paquete de interés
+            <select name="paquete">
+              <option value="" selected>No sé cuál me conviene</option>
+              <option>Paquete Chico</option>
+              <option>Paquete Mediano</option>
+              <option>Paquete Grande</option>
+            </select>
+          </label>
+        </div>
+        <label>¿Algo más que debamos saber?
+          <textarea name="mensaje" rows="3" placeholder="Ej. quiero cumbia y banda toda la noche"></textarea>
+        </label>
+        <label class="consent"><input type="checkbox" name="consentimiento" required> Autorizo que DJ Marco Chavarria guarde mis datos para atenderme.*</label>
+        <input type="text" name="empresa" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="form-msg" id="form-msg" role="status"></p>
+        <button class="btn" type="submit" id="form-btn">Enviar mi solicitud</button>
+        <p class="form-alt">¿Prefieres WhatsApp? <a href="https://wa.me/12298732883?text=Hola%2C%20quiero%20cotizar%20mi%20evento." target="_blank" rel="noopener">Escríbenos aquí</a>.</p>
+      </form>
+    </section>
+
+    <section id="preguntas" class="faq">
+      <h2>Preguntas frecuentes</h2>
+      <p class="lead">Lo que más nos preguntan antes de apartar su fecha.</p>
+      <details>
+        <summary>¿Cuánto cuesta contratar a DJ Marco?</summary>
+        <p>No hay precios fijos publicados: cada cotización depende de la fecha, el lugar, los invitados, las horas y los servicios. Llena el formulario de arriba o escríbenos por WhatsApp y te cotizamos sin compromiso.</p>
+      </details>
+      <details>
+        <summary>¿Qué incluye cada paquete?</summary>
+        <p>El Paquete Chico incluye DJ, sonido hasta 100 personas, mesa de DJ, con luces y hasta 5 horas de música. El Mediano suma iluminación, cámara de humo y pantallas LED para hasta 200 personas. El Grande es para 300 personas o más, con iluminación, humo, pantallas LED y hasta 5 horas de servicio. Puedes verlos todos en la sección de paquetes.</p>
+      </details>
+      <details>
+        <summary>¿En qué ciudades trabajan?</summary>
+        <p>Estamos en Moultrie, GA, y atendemos Albany, Valdosta, Tifton, Thomasville, Camilla y todo el sur de Georgia.</p>
+      </details>
+      <details>
+        <summary>¿Con cuánta anticipación debo apartar mi fecha?</summary>
+        <p>Lo antes posible, sobre todo en temporada de bodas y quinceañeras. Escríbenos y te confirmamos si tu fecha está disponible.</p>
+      </details>
+      <details>
+        <summary>¿Qué música tocan?</summary>
+        <p>De la urban al regional: cumbia, banda, corridos y más. La música se adapta a tu público y a tu estilo.</p>
+      </details>
+      <details>
+        <summary>¿El equipo es propio?</summary>
+        <p>Sí. Sonido, iluminación y pantallas LED propios: llegamos, instalamos y operamos el equipo durante todo el evento.</p>
+      </details>
+    </section>
     </section>
   </main>
 </div>
@@ -211,7 +329,7 @@ footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem;text-align:center}
 <section class="contact" id="contacto">
   <div class="wrap">
     <h2>Cuéntanos de tu evento</h2>
-    <p class="lead">Escríbenos con la fecha, el lugar y el número de invitados, y te enviamos una cotización.</p>
+    <p class="lead">Llena el formulario de cotización o escríbenos con la fecha, el lugar y el número de invitados, y te enviamos una cotización.</p>
     <dl>
       <div><dt>Teléfono y WhatsApp</dt><dd><a href="tel:+12298732883">229 873 2883</a></dd></div>
       <div><dt>Correo</dt><dd><a href="mailto:marconava70@msn.com">marconava70@msn.com</a></dd></div>
@@ -256,5 +374,56 @@ footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem;text-align:center}
 </script>
 
 <button id="bp-toggle-chat" type="button" aria-label="Abrir asistente virtual" title="Asistente virtual" style="position:fixed;bottom:24px;right:24px;width:68px;height:68px;border:2px solid #0066FF;border-radius:50%;background:#050A1C;box-shadow:0 4px 20px #0066ff66;z-index:9999;cursor:pointer;padding:4px;"><img src="Logo.png" alt="Chat DJ Marco Chavarria" style="width:100%;height:100%;object-fit:contain;border-radius:50%;"></button>
+
+<script>
+(function(){
+  var WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxCCCA58Gwv5dIcVpdXWHIi57X7BU5cP7zZPZOA9IvcRcbShB7lvatek-V0Ffk3y5_Teg/exec';
+  var SECRET = 'a7eedcecd95144f4b72e65c1e5bd329492d4a7680d4d3265';
+  var form = document.getElementById('form-cotizar');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var msg = document.getElementById('form-msg');
+    var btn = document.getElementById('form-btn');
+    var fd = new FormData(form);
+    if(fd.get('empresa')){
+      form.reset();
+      msg.textContent = '¡Solicitud enviada! DJ Marco te va a contactar.';
+      return;
+    }
+    var now = new Date();
+    function p(n){ return String(n).padStart(2,'0'); }
+    var id = now.getFullYear() + p(now.getMonth()+1) + p(now.getDate()) + '-' + p(now.getHours()) + p(now.getMinutes()) + '-' + Math.floor(Math.random()*9+1);
+    var servicios = [];
+    if(fd.get('paquete')) servicios.push('Interesado en ' + fd.get('paquete'));
+    if(fd.get('mensaje')) servicios.push(fd.get('mensaje'));
+    var payload = {
+      secret: SECRET,
+      nombre: fd.get('nombre'),
+      telefono: fd.get('telefono'),
+      fecha: fd.get('fecha'),
+      ciudad: fd.get('ciudad'),
+      evento: fd.get('evento'),
+      invitados: fd.get('invitados') || '',
+      horas: fd.get('horas') || '',
+      servicios: servicios.join('; '),
+      consentimiento: true,
+      idSolicitud: id
+    };
+    btn.disabled = true;
+    btn.textContent = 'Enviando…';
+    fetch(WEBHOOK_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body: JSON.stringify(payload)})
+      .then(function(){
+        form.reset();
+        msg.textContent = '¡Solicitud enviada! DJ Marco te va a contactar por teléfono o WhatsApp.';
+        btn.disabled = false; btn.textContent = 'Enviar mi solicitud';
+      })
+      .catch(function(){
+        msg.textContent = 'No se pudo enviar el formulario. Escríbenos por WhatsApp y con gusto te atendemos.';
+        btn.disabled = false; btn.textContent = 'Enviar mi solicitud';
+      });
+  });
+})();
+</script>
 </body>
 </html>
