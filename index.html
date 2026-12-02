@@ -76,6 +76,10 @@ h2{font-family:var(--display);font-weight:500;font-size:clamp(1.5rem,4.5vw,2.3re
 #bp-toggle-chat img{width:100%;height:100%;object-fit:contain;border-radius:50%;display:block}
 @keyframes ring-pulse{0%{box-shadow:0 4px 20px #0066ff66,0 0 0 0 rgba(60,203,255,.55)}70%{box-shadow:0 4px 20px #0066ff66,0 0 0 14px rgba(60,203,255,0)}100%{box-shadow:0 4px 20px #0066ff66,0 0 0 0 rgba(60,203,255,0)}}
 @media(max-width:560px){.chat-bubble{font-size:.85rem;padding:.5rem .8rem}}
+#bp-toggle-chat{position:relative;animation:ring-pulse 2s ease-out infinite,btn-wiggle 4s ease-in-out infinite}
+@keyframes btn-wiggle{0%,86%,100%{transform:rotate(0deg)}88%{transform:rotate(-9deg)}90%{transform:rotate(8deg)}92%{transform:rotate(-6deg)}94%{transform:rotate(4deg)}96%{transform:rotate(0deg)}}
+.chat-badge{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:999px;background:#FF3B30;color:#fff;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid #050A1C;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.chat-bubble{transition:opacity .3s}
 .fgrid{display:grid;gap:1rem;margin-bottom:1rem}
 @media(min-width:700px){.fgrid{grid-template-columns:1fr 1fr}}
 #cotizar label{display:block;font-weight:600;margin-bottom:1rem}
@@ -383,12 +387,19 @@ footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem;text-align:center}
 
 <div class="chat-launcher">
   <span class="chat-bubble" id="chat-bubble">¿Dudas? ¡Escríbenos!</span>
-  <button id="bp-toggle-chat" type="button" aria-label="Abrir asistente virtual" title="Asistente virtual"><img src="Logo.png" alt="Chat DJ Marco Chavarria"></button>
+  <button id="bp-toggle-chat" type="button" aria-label="Abrir asistente virtual" title="Asistente virtual"><img src="Logo.png" alt="Chat DJ Marco Chavarria"><span class="chat-badge">1</span></button>
 </div>
 <script>
 (function(){
   var b=document.getElementById('chat-bubble'),t=document.getElementById('bp-toggle-chat');
   if(b&&t) b.addEventListener('click',function(){t.click();});
+  var msgs=['¿Dudas? ¡Escríbenos!','¡Cotiza tu evento aquí!'],mi=0;
+  setInterval(function(){
+    if(!b) return;
+    mi=(mi+1)%msgs.length;
+    b.style.opacity=0;
+    setTimeout(function(){ b.textContent=msgs[mi]; b.style.opacity=1; },300);
+  },5000);
 })();
 </script>
 
