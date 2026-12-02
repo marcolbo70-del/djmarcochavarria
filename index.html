@@ -149,6 +149,20 @@ footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem;text-align:center}
 .vid button span::after{content:"";border-style:solid;border-width:.9rem 0 .9rem 1.5rem;border-color:transparent transparent transparent #fff;margin-left:.3rem}
 .vid.on button{display:none}
 @media(min-width:760px){.vids{grid-template-columns:1fr 1fr}.vids .vid:first-child{grid-column:1/-1}}
+
+/* Pestañas */
+.tabs{display:flex;gap:.35rem;flex-wrap:wrap}
+.tabs button{appearance:none;border:2px solid var(--line);background:transparent;color:var(--muted);font-family:var(--body);font-weight:600;font-size:.95rem;padding:.55rem 1rem;border-radius:999px;cursor:pointer}
+.tabs button:hover{color:var(--text);border-color:var(--cyan)}
+.tabs button.active{background:var(--cyan);border-color:var(--cyan);color:#050A1C}
+[data-tab]{display:none}
+[data-tab].active{display:block}
+.hero[data-tab].active{display:grid}
+@media(max-width:560px){
+  header.top{flex-wrap:wrap}
+  nav.tabs{display:flex;overflow-x:auto;gap:.4rem;width:100%;padding:.5rem 0;scrollbar-width:none}
+  nav.tabs::-webkit-scrollbar{display:none}
+}
 </style>
 <script src="https://cdn.botpress.cloud/webchat/v5.0/inject.js"></script>
 <script src="https://files.bpcontent.cloud/2026/11/29/13/20261129135531-S764OUPA.js" defer></script>
@@ -157,20 +171,17 @@ footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem;text-align:center}
 <div class="wrap">
   <header class="top">
     <a class="logo" href="#inicio" aria-label="Dj Marco Chavarria, inicio"><img src="Logo.png" alt="Logo de Dj Marco Chavarria"></a>
-    <nav aria-label="Principal">
-      <a href="#servicios">Servicios</a>
-      <a href="#paquetes">Paquetes</a>
-      <a href="#cotizar">Cotizar</a>
-      <a href="#preguntas">Preguntas</a>
-      <a href="#galeria">Fotos</a>
-      <a href="#videos">Videos</a>
-      <a href="#eventos">Eventos</a>
-      <a href="#contacto">Contacto</a>
+    <nav aria-label="Principal" class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab-btn="inicio" aria-selected="true" class="active">Inicio</button>
+      <button type="button" role="tab" data-tab-btn="servicios" aria-selected="false">Servicios</button>
+      <button type="button" role="tab" data-tab-btn="galeria" aria-selected="false">Galería</button>
+      <button type="button" role="tab" data-tab-btn="cotizar" aria-selected="false">Cotiza</button>
+      <button type="button" role="tab" data-tab-btn="conocenos" aria-selected="false">Conócenos</button>
     </nav>
   </header>
 
-  <main id="inicio">
-    <div class="hero">
+  <main>
+    <div class="hero active" data-tab="inicio">
       <img class="heroLogo" src="Logo.png" alt="">
       <h1>Dj Marco <span>Chavarria</span></h1>
       <p>DJ, audio profesional, iluminación y pantallas LED para que tu evento suene y se vea increíble de principio a fin.</p>
@@ -179,7 +190,7 @@ footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem;text-align:center}
       <div class="meter" aria-hidden="true" id="meter"></div>
     </div>
 
-    <section id="servicios">
+    <section id="servicios" data-tab="servicios">
       <h2>Todo lo que tu evento necesita</h2>
       <p class="lead">Un solo proveedor para música, sonido, luces e imagen. Llegamos, instalamos y operamos el equipo durante todo el evento.</p>
       <div class="services">
@@ -193,7 +204,7 @@ footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem;text-align:center}
 
 
     
-    <section id="paquetes">
+    <section id="paquetes" data-tab="servicios">
       <h2>Paquetes para tu evento</h2>
       <p class="lead">Elige el que va con tu fiesta. Todos incluyen DJ y hasta 5 horas de música. ¿No sabes cuál te conviene? Escríbenos y te orientamos.</p>
       <div class="services pkgs">
@@ -202,7 +213,7 @@ footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem;text-align:center}
         <article class="srv pkg-elite"><h3>Paquete Élite</h3><ul><li>DJ</li><li>Sonido para 300 personas o más</li><li>Iluminación</li><li>Humo</li><li>Pantallas LED</li><li>Servicio de hasta 5 horas</li></ul><a class="btn" href="https://wa.me/12298732883?text=Hola%2C%20quiero%20cotizar%20el%20paquete%20%C3%89lite%20para%20mi%20evento.%0AFecha%3A%20%0ALugar%3A%20%0AInvitados%3A%20" target="_blank" rel="noopener">Cotizar este paquete</a></article>
       </div>
     </section>
-    <section id="galeria">
+    <section id="galeria" data-tab="galeria">
       <h2>Así se ve y se escucha</h2>
       <p class="lead">Fotos de nuestro equipo y de eventos reales.</p>
       <div class="gal">
@@ -217,7 +228,7 @@ footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem;text-align:center}
     </section>
 
 
-    <section id="videos">
+    <section id="videos" data-tab="galeria">
       <h2>Míranos en acción</h2>
       <p class="lead">Toca un video para verlo y escucharlo.</p>
       <div class="vids">
@@ -229,7 +240,7 @@ footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem;text-align:center}
       </div>
     </section>
 
-    <section id="marco">
+    <section id="marco" data-tab="conocenos">
       <div class="about">
         <img src="foto-marco.jpg" alt="Dj Marco Chavarria con audífonos frente a su consola" loading="lazy">
         <div>
@@ -240,14 +251,14 @@ footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem;text-align:center}
       </div>
     </section>
 
-    <section id="eventos">
+    <section id="eventos" data-tab="conocenos">
       <h2>Trabajamos en tus eventos</h2>
       <p class="lead">Del salón más pequeño al escenario grande.</p>
       <ul class="events">
         <li>Bodas</li><li>Quinceañeras</li><li>Cumpleaños</li><li>Cualquier evento social</li>
       </ul>
 
-    <section id="cotizar">
+    <section id="cotizar" data-tab="cotizar">
       <h2>Pide tu cotización</h2>
       <p class="lead">Llena el formulario y DJ Marco te contacta con tu cotización. Sin compromiso.</p>
       <form id="form-cotizar">
@@ -315,7 +326,7 @@ footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem;text-align:center}
       </form>
     </section>
 
-    <section id="preguntas" class="faq">
+    <section id="preguntas" class="faq" data-tab="conocenos">
       <h2>Preguntas frecuentes</h2>
       <p class="lead">Lo que más nos preguntan antes de apartar su fecha.</p>
       <details>
@@ -345,9 +356,8 @@ footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem;text-align:center}
     </section>
     </section>
   </main>
-</div>
 
-<section class="contact" id="contacto">
+<section class="contact" id="contacto" data-tab="conocenos">
   <div class="wrap">
     <h2>Cuéntanos de tu evento</h2>
     <p class="lead">Llena el formulario de cotización o escríbenos con la fecha, el lugar y el número de invitados, y te enviamos una cotización.</p>
@@ -460,6 +470,35 @@ footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem;text-align:center}
         btn.disabled = false; btn.textContent = 'Enviar mi solicitud';
       });
   });
+})();
+</script>
+
+<script>
+(function(){
+  var map={inicio:'inicio',servicios:'servicios',paquetes:'servicios',galeria:'galeria',videos:'galeria',cotizar:'cotizar',marco:'conocenos',eventos:'conocenos',preguntas:'conocenos',contacto:'conocenos',conocenos:'conocenos'};
+  var btns=document.querySelectorAll('[data-tab-btn]');
+  var panels=document.querySelectorAll('[data-tab]');
+  function show(name,scroll){
+    btns.forEach(function(b){var on=b.getAttribute('data-tab-btn')===name;b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false');});
+    panels.forEach(function(p){p.classList.toggle('active',p.getAttribute('data-tab')===name);});
+    try{history.replaceState(null,'','#'+name);}catch(e){}
+    if(scroll!==false){window.scrollTo({top:0,behavior:'smooth'});}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-tab-btn'));});});
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest?ev.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href').slice(1);
+    var t=map[h];
+    if(!t)return;
+    ev.preventDefault();
+    show(t,false);
+    var el=document.getElementById(h);
+    if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}
+    else{window.scrollTo({top:0,behavior:'smooth'});}
+  });
+  var h=(location.hash||'#inicio').slice(1);
+  show(map[h]||'inicio',false);
 })();
 </script>
 </body>
