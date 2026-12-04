@@ -69,6 +69,21 @@ h2{font-family:var(--display);font-weight:500;font-size:clamp(1.5rem,4.5vw,2.3re
 .srv h3{font-family:var(--display);font-weight:500;font-size:1.15rem;margin:0 0 .6rem;color:var(--cyan)}
 .srv p{margin:0;color:var(--muted)}
 @media(min-width:700px){.services{grid-template-columns:1fr 1fr}.srv{padding:2.25rem}}
+.disp-overlay{position:fixed;inset:0;background:rgba(3,6,18,.82);z-index:10000;display:none;align-items:center;justify-content:center;padding:1rem}
+.disp-overlay.open{display:flex}
+.disp-card{background:var(--bg2);border:1px solid var(--line);border-radius:1.25rem;max-width:26rem;width:100%;padding:1.75rem;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.disp-card h2{margin:0 0 .5rem;font-size:1.4rem}
+.disp-card p{color:var(--muted);margin:0 0 1.25rem}
+.disp-card label{display:block;font-weight:600;margin-bottom:1rem}
+.disp-card input{width:100%;margin-top:.4rem;padding:.85rem 1rem;border:2px solid var(--line);border-radius:.75rem;background:var(--bg);color:var(--text);font-family:var(--body);font-size:1rem}
+.disp-card input:focus{outline:none;border-color:var(--cyan)}
+.disp-close{position:absolute;top:.75rem;right:.9rem;background:none;border:none;color:var(--muted);font-size:1.5rem;cursor:pointer;line-height:1}
+.disp-close:hover{color:var(--text)}
+.disp-result{margin-top:1rem;font-weight:600;min-height:1.5rem}
+.disp-result.ok{color:var(--cyan)}
+.disp-result.no{color:#FF8A80}
+.disp-actions{margin-top:1rem;display:flex;flex-direction:column;gap:.6rem}
+.disp-actions .btn{text-align:center}
 .chat-launcher{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;align-items:center;gap:.6rem}
 .chat-bubble{background:#fff;color:#050A1C;font-weight:700;font-size:.95rem;padding:.6rem 1rem;border-radius:999px;box-shadow:0 4px 20px rgba(0,0,0,.45);cursor:pointer;animation:bubble-in .5s ease-out,bubble-float 3s ease-in-out 1s infinite}
 @keyframes bubble-in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
@@ -186,7 +201,8 @@ footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem;text-align:center}
       <h1>Dj Marco <span>Chavarria</span></h1>
       <p>DJ, audio profesional, iluminación y pantallas LED para que tu evento suene y se vea increíble de principio a fin.</p>
       <div class="cta"><a class="btn" href="https://wa.me/12298732883?text=Hola%2C%20quiero%20cotizar%20mi%20evento.%0AFecha%3A%20%0ALugar%3A%20%0AInvitados%3A%20" target="_blank" rel="noopener">Cotiza por WhatsApp</a>
-      <a class="btn alt" href="#servicios">Ver servicios</a></div>
+      <a class="btn alt" href="#servicios">Ver servicios</a>
+      <a class="btn alt" href="#" data-open-disp>Revisar disponibilidad</a></div>
       <div class="meter" aria-hidden="true" id="meter"></div>
     </div>
 
@@ -499,6 +515,76 @@ footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem;text-align:center}
   });
   var h=(location.hash||'#inicio').slice(1);
   show(map[h]||'inicio',false);
+})();
+</script>
+
+<div class="disp-overlay" id="modal-disponibilidad" role="dialog" aria-modal="true" aria-labelledby="disp-title">
+  <div class="disp-card">
+    <button class="disp-close" id="disp-close" type="button" aria-label="Cerrar">×</button>
+    <h2 id="disp-title">¿Tu fecha está disponible?</h2>
+    <p>Elige la fecha de tu evento y te decimos al momento si está libre.</p>
+    <label>Fecha del evento
+      <input type="date" id="disp-fecha">
+    </label>
+    <button class="btn" id="disp-check" type="button">Revisar disponibilidad</button>
+    <p class="disp-result" id="disp-result"></p>
+    <div class="disp-actions" id="disp-actions"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var overlay=document.getElementById('modal-disponibilidad');
+  var fechaInput=document.getElementById('disp-fecha');
+  var result=document.getElementById('disp-result');
+  var actions=document.getElementById('disp-actions');
+  var URL='https://script.google.com/macros/s/AKfycbxGU3yKVSX9ym0y9H6LcNlFeJ57ufvIH50NEKnNLYMJ5TFv5GTWpiTjTDl_o5pTriq80w/exec';
+  function openDisp(){ overlay.classList.add('open'); }
+  function closeDisp(){ overlay.classList.remove('open'); try{sessionStorage.setItem('dispVisto','1');}catch(e){} }
+  function fmt(f){
+    var d=new Date(f+'T12:00:00');
+    return d.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  }
+  function waLink(f){
+    return 'https://wa.me/12298732883?text=Hola%2C%20quiero%20cotizar%20mi%20evento.%0AFecha%3A%20'+encodeURIComponent(f)+'%0ALugar%3A%20%0AInvitados%3A%20';
+  }
+  window.dispCallback=function(r){
+    var f=fechaInput.value;
+    if(!r||!r.ok){
+      result.textContent='No pudimos revisar la fecha ahorita. Escríbenos por WhatsApp y te confirmamos.';
+      result.className='disp-result no';
+      actions.innerHTML='<a class="btn" href="https://wa.me/12298732883?text=Hola%2C%20quiero%20saber%20si%20tienen%20disponible%20el%20'+encodeURIComponent(f)+'" target="_blank" rel="noopener">Preguntar por WhatsApp</a>';
+      return;
+    }
+    if(r.disponible){
+      result.textContent='¡Sí! El '+fmt(f)+' está disponible.';
+      result.className='disp-result ok';
+      actions.innerHTML='<a class="btn" href="'+waLink(f)+'" target="_blank" rel="noopener">Apartar por WhatsApp</a><a class="btn alt" href="#cotizar" id="disp-form-link">Llenar el formulario</a>';
+      var fl=document.getElementById('disp-form-link');
+      if(fl) fl.addEventListener('click',function(){ closeDisp(); });
+    } else {
+      result.textContent='Esa fecha ya está apartada.';
+      result.className='disp-result no';
+      actions.innerHTML='<a class="btn" href="https://wa.me/12298732883?text=Hola%2C%20el%20'+encodeURIComponent(f)+'%20est%C3%A1%20apartado%2C%20%C2%BFme%20pueden%20buscar%20otra%20opci%C3%B3n%3F" target="_blank" rel="noopener">Buscar otra opción por WhatsApp</a>';
+    }
+  };
+  document.getElementById('disp-check').addEventListener('click',function(){
+    var f=fechaInput.value;
+    if(!f){ result.textContent='Elige primero la fecha de tu evento.'; result.className='disp-result no'; actions.innerHTML=''; return; }
+    result.textContent='Revisando...'; result.className='disp-result'; actions.innerHTML='';
+    var s=document.createElement('script');
+    s.src=URL+'?action=disponibilidad&fecha='+encodeURIComponent(f)+'&callback=dispCallback';
+    s.onerror=function(){ result.textContent='No pudimos revisar la fecha ahorita. Escríbenos por WhatsApp y te confirmamos.'; result.className='disp-result no'; };
+    document.body.appendChild(s);
+    setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); },20000);
+  });
+  document.getElementById('disp-close').addEventListener('click',closeDisp);
+  overlay.addEventListener('click',function(e){ if(e.target===overlay) closeDisp(); });
+  var openers=document.querySelectorAll('[data-open-disp]');
+  openers.forEach(function(o){ o.addEventListener('click',function(ev){ ev.preventDefault(); result.textContent=''; actions.innerHTML=''; openDisp(); }); });
+  var today=new Date();
+  fechaInput.min=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+  var seen=null; try{seen=sessionStorage.getItem('dispVisto');}catch(e){}
+  if(!seen){ setTimeout(openDisp,900); }
 })();
 </script>
 </body>
